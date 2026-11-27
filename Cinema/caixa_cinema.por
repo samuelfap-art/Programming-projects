@@ -107,7 +107,8 @@ programa {
         leia(pausa)
       }
     }
-  
 
+    limpa()
+    escreva("=====Programa a encerrar=====")
   }
 }
