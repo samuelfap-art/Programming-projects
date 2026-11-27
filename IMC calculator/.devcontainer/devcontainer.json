@@ -1,0 +1,4 @@
+{
+  "name": "Calculadora IMC em C",
+  "postAttachCommand": "cd 'IMC calculator' && gcc main.c -o imc && ./imc"
+}
