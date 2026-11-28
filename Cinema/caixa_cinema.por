@@ -1,9 +1,13 @@
 programa {
+  //biblioteca Tipos
+  inclua biblioteca Tipos --> tp
+
   funcao inicio() {
-    inteiro  opcao=-1, filmeOpcao, qtBilhetes=0, qtMenor = 0, qtPipocas=0, qtBebida=0, totalBilhetes=0, totalPipocas = 0, totalBebidas = 0, opcaoGestor, opcaoFilme, opcaoPreco
+    inteiro  opcao=-1, qtBilhetes=0, qtMenor = 0, qtPipocas=0, qtBebida=0, totalBilhetes=0
+    inteiro  totalPipocas = 0, totalBebidas = 0, opcaoGestor, opcaoFilme, opcaoPreco, filmeOpcao
     real precobilhete=5.00, precobilheteMenor=3.00, totalApagar=0.00, totalComida=0.00, precoPipocas=1, precoBebida=2, totalVendas=0.00
-    cadeia nomeFilme = "", tipoBebida ="", pausa
-    caracter resposta
+    cadeia nomeFilme = "", pausa, resposta
+    
 
         // Filmes iniciais (alteráveis pelo gestor)
     cadeia filme1 = "Duna: Parte 2"
@@ -22,8 +26,7 @@ programa {
       escreva("4 - Gestor: Alterar Cartaz e preços\n")
       escreva("0 - Sair\n")
       escreva("=================================\n")
-      escreva("Escolha uma opcao: ")
-      leia(opcao)
+      opcao = lerInteiro("Escolha uma opcao: ")
 
       //1 - Comprar Bilhete
       se (opcao ==1){
@@ -33,8 +36,12 @@ programa {
         escreva("1 - ", filme1, "\n")
         escreva("2 - ", filme2, "\n")
         escreva("3 - ", filme3, "\n")
-        escreva("Escolha o filme: \n")
-        leia(filmeOpcao)
+        filmeOpcao = lerInteiro("Escolha o filme: ")
+
+        enquanto (filmeOpcao < 1 ou filmeOpcao > 3) {
+          escreva("Opção inválida!\n")
+          filmeOpcao = lerInteiro("Escolha o filme (1, 2 ou 3): ")
+        }
 
         se (filmeOpcao==1){
           nomeFilme=filme1
@@ -46,35 +53,30 @@ programa {
           nomeFilme=filme3
         }
         //opcao diferente de 1, 2 ou 3 dá inválido
-        senao{
-          limpa()
-          escreva("Opção inválida\n")
-          escreva("1 - ", filme1, "\n")
-          escreva("2 - ", filme2, "\n")
-          escreva("3 - ", filme3, "\n")
-          escreva("Escolha o filme: \n")
-          leia(filmeOpcao)
-        }
+      
 
-        escreva("Quantos bilhetes quer? \n")
-        leia(qtBilhetes)
+        qtBilhetes = lerInteiro("Quantos bilhetes quer? \n")
+        enquanto(qtBilhetes<=0){
+          qtBilhetes = lerInteiro("Quantidade inválida! Digite pelo menos 1 bilhete: \n")
+          }
+        
 
         escreva("Alguém tem menos de 18 anos? S/N\n")
         leia(resposta)
         
         // Valida se a letra digitada é S ou N
-        enquanto (resposta != 's' e resposta != 'S' e resposta != 'n' e resposta != 'N')
+        enquanto (resposta != "s" e resposta != "S" e resposta != "n" e resposta != "N")
         {
             escreva("Resposta inválida! Digite apenas S ou N: ")
             leia(resposta)
         }
-        se (resposta=='s' ou resposta=='S'){
-          escreva("Quantos?\n")
-          leia(qtMenor)
-          enquanto (qtMenor >= qtBilhetes ou qtMenor <= 0){
-            escreva("Quantidade inválida! Deve ser entre 1 e ", qtBilhetes - 1, ".\n")
-            escreva("Quantos menores são?\n")
-            leia(qtMenor)
+        se (resposta=="s" ou resposta=="S"){
+          
+          qtMenor = lerInteiro("Quantos?\n")
+
+          enquanto (qtMenor > qtBilhetes ou qtMenor <= 0){
+            escreva("Quantidade inválida! Deve ser entre 1 e ", qtBilhetes, ".\n")
+            qtMenor = lerInteiro("Quantos menores são?\n")
           }
         }
       
@@ -97,29 +99,32 @@ programa {
         escreva("Quer pipocas?\n")
         leia(resposta)
         // Valida se a letra digitada é S ou N
-        enquanto (resposta != 's' e resposta != 'S' e resposta != 'n' e resposta != 'N')
+        enquanto (resposta != "s" e resposta != "S" e resposta != "n" e resposta != "N")
         {
             escreva("Resposta inválida! Digite apenas S ou N: ")
             leia(resposta)
         }
-        se(resposta=='s' ou resposta=='S'){
-        escreva("Quantas?\n")
-        leia(qtPipocas)
+        se(resposta=="s" ou resposta=="S"){
+          qtPipocas = lerInteiro("Quantas?\n")
+          enquanto(qtPipocas <= 0){
+            qtPipocas = lerInteiro("Quantidade inválida! Digite pelo menos 1: \n")
+          }
         }
         
         escreva("Quer bebida?\n")
         leia(resposta)
         // Valida se a letra digitada é S ou N
-        enquanto (resposta != 's' e resposta != 'S' e resposta != 'n' e resposta != 'N')
+        enquanto (resposta != "s" e resposta != "S" e resposta != "n" e resposta != "N")
         {
             escreva("Resposta inválida! Digite apenas S ou N: ")
             leia(resposta)
         }
-        se(resposta=='s' ou resposta=='S'){
-          escreva("Qual?\n")
-          leia(tipoBebida)
-          escreva("Quantas quer?\n")
-          leia(qtBebida)
+        se(resposta=="s" ou resposta=="S"){
+          
+          qtBebida = lerInteiro("Quantas quer?\n")
+          enquanto(qtBebida <= 0){
+            qtBebida = lerInteiro("Quantidade inválida! Digite pelo menos 1: \n")
+          }
         }
         totalComida = (qtPipocas * precoPipocas) + (qtBebida * precoBebida)
         totalPipocas = totalPipocas + qtPipocas
@@ -152,15 +157,17 @@ programa {
         escreva("--- MENU GESTOR ---\n")
 				escreva("1 - Alterar Cartaz (Filmes)\n")
 				escreva("2 - Alterar Preços\n")
-				escreva("Escolha uma opção: ")
-        leia(opcaoGestor)
+			
+        opcaoGestor = lerInteiro("Escolha uma opção: ")
         se(opcaoGestor==1){
          limpa()
          escreva("Indique o número do filme que quer alterar: \n")
          escreva("Filme 1: ", filme1, ".\n")
          escreva("Filme 2: ", filme2,".\n")
          escreva("Filme 3: ", filme3,".\n")
-				 leia(opcaoFilme)
+				 
+         opcaoFilme = lerInteiro("")
+
 				  se (opcaoFilme==1){
             escreva("Indique o nome do novo filme\n")
             leia(filme1)
@@ -183,31 +190,61 @@ programa {
          escreva("Alterar preço das pipocas - digite 2\n")
          escreva("Alterar preço do bilhetes de adulto - digite 3\n")
          escreva("Alterar preço da bilhetes de criança - digite 4\n")
-         leia(opcaoPreco)
+         
+         opcaoPreco = lerInteiro("")
+
           se(opcaoPreco==1){
-            escreva("Indique o novo preço\n")
-            leia(precoBebida)
+            precoBebida = lerReal("Indique o novo preço: ")
           }
           senao se (opcaoPreco==2){
-            escreva("Indique o novo preço\n")
-            leia(precoPipocas)
+            precoPipocas = lerReal("Indique o novo preço: ")
           }
           senao se(opcaoPreco==3){
-            escreva("Indique o novo preço\n")
-            leia(precobilhete)
+            precobilhete = lerReal("Indique o novo preço: ")
           }
           senao se(opcaoPreco==4){
-            escreva("Indique o novo preço\n")
-            leia(precobilheteMenor)
+            precobilheteMenor = lerReal("Indique o novo preço: ")
           }
          escreva("\nPrima ENTER para voltar ao menu...")
          leia(pausa) 
         }
       }
-
+      
     }
 
-    limpa()
+  
+   limpa()
     escreva("=====Programa a encerrar=====")
+   
   }
+
+  //Lê caracteres e confirma que é um inteiro
+  funcao inteiro lerInteiro(cadeia mensagem) {
+    cadeia entrada
+      enquanto (verdadeiro) {
+        escreva(mensagem)
+        leia(entrada)
+        se (tp.cadeia_e_inteiro(entrada, 10)) {
+          retorne tp.cadeia_para_inteiro(entrada, 10)
+        }
+      escreva("Entrada inválida! Digite apenas um número inteiro.\n")
+    }
+  retorne 0
+  }
+
+  //Lê caracteres e confirma que é um real
+  funcao real lerReal(cadeia mensagem) {
+    cadeia entrada
+    enquanto (verdadeiro) {
+      escreva(mensagem)
+      leia(entrada)
+      se (tp.cadeia_e_real(entrada) ou tp.cadeia_e_inteiro(entrada, 10)) {
+        retorne tp.cadeia_para_real(entrada)
+      }
+      escreva("Entrada inválida! Digite um valor numérico válido (ex: 3.50).\n")
+    }
+    retorne 0.0
+  }
+
+
 }
