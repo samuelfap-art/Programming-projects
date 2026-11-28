@@ -184,7 +184,7 @@ int main(void) {
                 qtMenor * precoBilheteMenor +
                 (qtBilhetes - qtMenor) * precoBilhete;
 
-            printf("Sao %d bilhetes para o filme %s pelo preco de %.2f €\n",
+            printf("Sao %d bilhetes para o filme %s pelo preco de %.2f Euros\n",
                    qtBilhetes, nomeFilme, totalApagarTemp);
 
             resposta = lerResposta("Confirma a compra? S/N\n");
@@ -194,7 +194,7 @@ int main(void) {
                 totalBilhetes += qtBilhetes;
                 totalVendas += totalApagar;
 
-                printf("Sao %d bilhetes para o filme %s pelo preco de %.2f €\n",
+                printf("Sao %d bilhetes para o filme %s pelo preco de %.2f Euros\n",
                        qtBilhetes, nomeFilme, totalApagar);
 
                 if (numFatura < MAX_FATURAS) {
@@ -215,7 +215,7 @@ int main(void) {
                     printf("=================================\n");
                     printf("Secao: %s\n", faturas[numFatura].tipo);
                     printf("Detalhe: %s\n", faturas[numFatura].detalhes);
-                    printf("Total Pago: %.2f €\n", faturas[numFatura].total);
+                    printf("Total Pago: %.2f Euros\n", faturas[numFatura].total);
                     printf("=================================\n");
 
                     numFatura++;
@@ -255,7 +255,7 @@ int main(void) {
                 qtPipocas * precoPipocas +
                 qtBebida * precoBebida;
 
-            printf("Sao %.2f € a pagar.\n", totalComidaTemp);
+            printf("Sao %.2f Euros a pagar.\n", totalComidaTemp);
 
             resposta = lerResposta("Confirma a compra? S/N\n");
 
@@ -265,14 +265,14 @@ int main(void) {
                 totalBebidas += qtBebida;
                 totalVendas += totalComida;
 
-                printf("Sao %.2f € a pagar.\n", totalComida);
+                printf("Sao %.2f euros a pagar.\n", totalComida);
 
                 if (numFatura < MAX_FATURAS) {
                     strcpy(faturas[numFatura].tipo, "Bar");
 
                     snprintf(faturas[numFatura].detalhes,
                              sizeof(faturas[numFatura].detalhes),
-                             "%dx Pipocas (%.2f€) + %dx Bebidas (%.2f€)",
+                             "%dx Pipocas (%.2f euros) + %dx Bebidas (%.2f euros)",
                              qtPipocas,
                              precoPipocas,
                              qtBebida,
@@ -286,7 +286,7 @@ int main(void) {
                     printf("=================================\n");
                     printf("Secao: %s\n", faturas[numFatura].tipo);
                     printf("Detalhe: %s\n", faturas[numFatura].detalhes);
-                    printf("Total Pago: %.2f €\n", faturas[numFatura].total);
+                    printf("Total Pago: %.2f euros\n", faturas[numFatura].total);
                     printf("=================================\n");
 
                     numFatura++;
@@ -304,7 +304,7 @@ int main(void) {
             printf("Vendeu %d bilhetes\n", totalBilhetes);
             printf("Vendeu %d pipocas e %d bebidas\n",
                    totalPipocas, totalBebidas);
-            printf("Teve um total de vendas de %.2f €\n", totalVendas);
+            printf("Teve um total de vendas de %.2f euros\n", totalVendas);
 
             pausar();
         }
@@ -400,7 +400,7 @@ int main(void) {
                     printf("Fatura #%d [%s]\n",
                            i + 1, faturas[i].tipo);
                     printf("  -> %s\n", faturas[i].detalhes);
-                    printf("  -> Valor: %.2f €\n", faturas[i].total);
+                    printf("  -> Valor: %.2f euros\n", faturas[i].total);
                     printf("-----------------------------------------\n");
                 }
             }
