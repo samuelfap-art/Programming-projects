@@ -1,11 +1,14 @@
 programa {
   //biblioteca Tipos
   inclua biblioteca Tipos --> tp
+  //biblioteca para facturas
+  inclua biblioteca Matematica --> mat
 
   funcao inicio() {
     inteiro  opcao=-1, qtBilhetes=0, qtMenor = 0, qtPipocas=0, qtBebida=0, totalBilhetes=0
     inteiro  totalPipocas = 0, totalBebidas = 0, opcaoGestor, opcaoFilme, opcaoPreco, filmeOpcao
-    real precobilhete=5.00, precobilheteMenor=3.00, totalApagar=0.00, totalComida=0.00, precoPipocas=1, precoBebida=2, totalVendas=0.00
+    real precobilhete=5.00, precobilheteMenor=3.00, totalApagar=0.00
+    real totalComidaTemp=0.00, totalComida=0.00, precoPipocas=1, precoBebida=2, totalVendas=0.00, totalApagarTemp=0.00
     cadeia nomeFilme = "", pausa, resposta
     
 
@@ -13,6 +16,12 @@ programa {
     cadeia filme1 = "Duna: Parte 2"
     cadeia filme2 = "Divertida-Mente 2"
     cadeia filme3 = "Gladiador 2"
+
+    //vectores para guardar dados das facturas
+    inteiro numFatura = 0
+		cadeia faturaTipo[100]
+		cadeia faturaDetalhes[100]
+		real faturaTotal[100]
 
     enquanto (opcao!=0){
       limpa()
@@ -24,6 +33,7 @@ programa {
       escreva("2 - Comprar Pipocas e Bebidas\n")
       escreva("3 - Ver Total do Caixa\n")
       escreva("4 - Gestor: Alterar Cartaz e preços\n")
+      escreva("5 - Consultar Histórico de Faturas\n")
       escreva("0 - Sair\n")
       escreva("=================================\n")
       opcao = lerInteiro("Escolha uma opcao: ")
@@ -80,11 +90,47 @@ programa {
           }
         }
       
-        totalApagar=(qtMenor*precobilheteMenor) + ((qtBilhetes-qtMenor)*precobilhete)
-        totalBilhetes = totalBilhetes + qtBilhetes
-        totalVendas = totalVendas + totalApagar
+        totalApagarTemp=(qtMenor*precobilheteMenor) + ((qtBilhetes-qtMenor)*precobilhete)
+        
 
-        escreva("São ", qtBilhetes, " bilhetes para o filme ", nomeFilme, " pelo preço de ",  totalApagar, " €")
+        escreva("São ", qtBilhetes, " bilhetes para o filme ", nomeFilme, " pelo preço de ",  totalApagarTemp, " €")
+
+        //Validar a compra e 
+        escreva("Confirma a compra? S/N\n")
+        leia(resposta)
+        enquanto (resposta != "s" e resposta != "S" e resposta != "n" e resposta != "N")
+        {
+            escreva("Resposta inválida! Digite apenas S ou N: ")
+            leia(resposta)
+        }
+        se (resposta=="s" ou resposta=="S"){
+            totalApagar=totalApagarTemp
+            totalBilhetes = totalBilhetes + qtBilhetes
+            totalVendas = totalVendas + totalApagar
+
+            escreva("São ", qtBilhetes, " bilhetes para o filme ", nomeFilme, " pelo preço de ",  totalApagar, " €")
+
+            se (numFatura < 100)
+					{
+						faturaTipo[numFatura] = "Bilheteira"
+						faturaDetalhes[numFatura] = "Filme: " + nomeFilme + " (" + (qtBilhetes - qtMenor) + " Adulto, " + qtMenor + " Menor)"
+						faturaTotal[numFatura] = totalApagar
+						
+						// Imprimir talão imediato
+						limpa()
+						escreva("=================================\n")
+						escreva("         FATURA Nº ", numFatura + 1, "\n")
+						escreva("=================================\n")
+						escreva("Secção: ", faturaTipo[numFatura], "\n")
+						escreva("Detalhe: ", faturaDetalhes[numFatura], "\n")
+						escreva("Total Pago: ", faturaTotal[numFatura], " €\n")
+						escreva("=================================\n")
+						
+						numFatura++
+					}
+        }
+        
+
 
         escreva("\nPrima ENTER para voltar ao menu...")
         leia(pausa)
@@ -126,11 +172,46 @@ programa {
             qtBebida = lerInteiro("Quantidade inválida! Digite pelo menos 1: \n")
           }
         }
-        totalComida = (qtPipocas * precoPipocas) + (qtBebida * precoBebida)
-        totalPipocas = totalPipocas + qtPipocas
-        totalBebidas = totalBebidas + qtBebida
-        totalVendas = totalVendas + totalComida
-        escreva("São ", totalComida, " € a pagar.\n")
+        totalComidaTemp = (qtPipocas * precoPipocas) + (qtBebida * precoBebida)
+
+        escreva("São ", totalComidaTemp, " € a pagar.\n")
+
+                //Validar a compra e 
+        escreva("Confirma a compra? S/N\n")
+        leia(resposta)
+        enquanto (resposta != "s" e resposta != "S" e resposta != "n" e resposta != "N")
+        {
+            escreva("Resposta inválida! Digite apenas S ou N: ")
+            leia(resposta)
+        }
+        se (resposta=="s" ou resposta=="S"){
+            totalComida=totalComidaTemp
+            totalPipocas = totalPipocas + qtPipocas
+            totalBebidas = totalBebidas + qtBebida
+            totalVendas = totalVendas + totalComida
+
+            escreva("São ", totalComida, " € a pagar.\n")
+
+            // Registar dados na fatura
+						se (numFatura < 100)
+						{
+							faturaTipo[numFatura] = "Bar"
+							faturaDetalhes[numFatura] = qtPipocas + "x Pipocas (" + precoPipocas + "€) + " + qtBebida + "x Bebidas (" + precoBebida + "€)"
+							faturaTotal[numFatura] = totalComida
+
+							// Imprimir talão imediato
+							limpa()
+							escreva("=================================\n")
+							escreva("         FATURA Nº ", numFatura + 1, "\n")
+							escreva("=================================\n")
+							escreva("Secção: ", faturaTipo[numFatura], "\n")
+							escreva("Detalhe: ", faturaDetalhes[numFatura], "\n")
+							escreva("Total Pago: ", faturaTotal[numFatura], " €\n")
+							escreva("=================================\n")
+
+							numFatura++
+						}
+        }
 
         escreva("\nPrima ENTER para voltar ao menu...")
         leia(pausa)
@@ -157,58 +238,119 @@ programa {
         escreva("--- MENU GESTOR ---\n")
 				escreva("1 - Alterar Cartaz (Filmes)\n")
 				escreva("2 - Alterar Preços\n")
+        escreva("3 - Sair\n")
 			
         opcaoGestor = lerInteiro("Escolha uma opção: ")
-        se(opcaoGestor==1){
-         limpa()
-         escreva("Indique o número do filme que quer alterar: \n")
-         escreva("Filme 1: ", filme1, ".\n")
-         escreva("Filme 2: ", filme2,".\n")
-         escreva("Filme 3: ", filme3,".\n")
-				 
-         opcaoFilme = lerInteiro("")
 
-				  se (opcaoFilme==1){
-            escreva("Indique o nome do novo filme\n")
-            leia(filme1)
-          }
-          senao se (opcaoFilme==2){
-            escreva("Indique o nome do novo filme\n")
-            leia(filme2)
-          }
-          senao se (opcaoFilme==3){
-            escreva("Indique o nome do novo filme\n")
-            leia(filme3)
-          }
-         escreva("\nPrima ENTER para voltar ao menu...")
-         leia(pausa)
-        } 
+        enquanto(opcaoGestor<=0 ou opcaoGestor>3){
+          escreva("Opção inválida\n")
+          escreva("--- MENU GESTOR ---\n")
+          escreva("1 - Alterar Cartaz (Filmes)\n")
+          escreva("2 - Alterar Preços\n")
+          escreva("3 - Sair\n")
+    
+          opcaoGestor = lerInteiro("Escolha uma opção: ")
+        }
+
+          
+        se(opcaoGestor==1){
+        limpa()
+        escreva("Indique o número do filme que quer alterar: \n")
+        escreva("Filme 1: ", filme1, ".\n")
+        escreva("Filme 2: ", filme2,".\n")
+        escreva("Filme 3: ", filme3,".\n")
+        escreva("Sair 4.\n")
+        
+          opcaoFilme = lerInteiro("")
+
+            se (opcaoFilme==1){
+              escreva("Indique o nome do novo filme\n")
+              leia(filme1)
+            }
+            senao se (opcaoFilme==2){
+              escreva("Indique o nome do novo filme\n")
+              leia(filme2)
+            }
+            senao se (opcaoFilme==3){
+              escreva("Indique o nome do novo filme\n")
+              leia(filme3)
+            }
+            senao se (opcaoFilme==4){
+              escreva("Sair. Prima ENTER para sair\n")
+              leia(pausa)
+            }
+
+          escreva("\nPrima ENTER para voltar ao menu...")
+          leia(pausa)
+       } 
 
         senao se (opcaoGestor==2){
-         limpa()
-         escreva("Alterar preço da bebida - digite 1\n")
-         escreva("Alterar preço das pipocas - digite 2\n")
-         escreva("Alterar preço do bilhetes de adulto - digite 3\n")
-         escreva("Alterar preço da bilhetes de criança - digite 4\n")
-         
-         opcaoPreco = lerInteiro("")
+            limpa()
+            escreva("Alterar preço da bebida - digite 1\n")
+            escreva("Alterar preço das pipocas - digite 2\n")
+            escreva("Alterar preço do bilhetes de adulto - digite 3\n")
+            escreva("Alterar preço da bilhetes de criança - digite 4\n")
+            escreva("Sair - digite 5\n")
+            
+            opcaoPreco = lerInteiro("")
 
-          se(opcaoPreco==1){
-            precoBebida = lerReal("Indique o novo preço: ")
-          }
-          senao se (opcaoPreco==2){
-            precoPipocas = lerReal("Indique o novo preço: ")
-          }
-          senao se(opcaoPreco==3){
-            precobilhete = lerReal("Indique o novo preço: ")
-          }
-          senao se(opcaoPreco==4){
-            precobilheteMenor = lerReal("Indique o novo preço: ")
-          }
-         escreva("\nPrima ENTER para voltar ao menu...")
-         leia(pausa) 
+              se(opcaoPreco==1){
+                precoBebida = lerReal("Indique o novo preço: ")
+              }
+              senao se (opcaoPreco==2){
+                precoPipocas = lerReal("Indique o novo preço: ")
+              }
+              senao se(opcaoPreco==3){
+                precobilhete = lerReal("Indique o novo preço: ")
+              }
+              senao se(opcaoPreco==4){
+                precobilheteMenor = lerReal("Indique o novo preço: ")
+              }
+              senao se(opcaoPreco==5){
+                escreva("Sair. Prima ENTER para sair\n")
+                leia(pausa)
+              }
+
+            escreva("\nPrima ENTER para voltar ao menu...")
+            leia(pausa) 
         }
+
+        senao se(opcao==3){
+      
+          escreva("\nA sair.Prima ENTER para voltar ao menu...")
+          leia(pausa)
+        }
+      
+
+
       }
+
+
+      senao se(opcao==5){
+				limpa()
+				escreva("=========================================\n")
+				escreva("          HISTÓRICO DE FATURAS           \n")
+				escreva("=========================================\n")
+
+				se (numFatura == 0)
+				{
+					escreva("Ainda não foram registadas vendas.\n")
+				}
+				senao
+				{
+					para (inteiro i = 0; i < numFatura; i++)
+					{
+						escreva("Fatura #", i + 1, " [", faturaTipo[i], "]\n")
+						escreva("  -> ", faturaDetalhes[i], "\n")
+						escreva("  -> Valor: ", faturaTotal[i], " €\n")
+						escreva("-----------------------------------------\n")
+					}
+				}
+				escreva("\nPrima ENTER para voltar ao menu...")
+				leia(pausa)
+			}
+
+
       
     }
 
